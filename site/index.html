@@ -328,7 +328,7 @@ ul.plain,ol.plain{margin:0;padding-left:22px;display:flex;flex-direction:column;
     </div>
     <nav class="nav" aria-label="영역">
       <a href="#home"><svg viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V20H4z"/><path class="cut" d="M10 17h4" fill="none"/></svg>홈</a>
-      <a href="#calendar"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path class="cut" d="M8 3v4M16 3v4M3.5 10h17M8 14h2M12 14h2" fill="none"/></svg>캘린더·회의</a>
+      <a href="#calendar"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path class="cut" d="M8 3v4M16 3v4M3.5 10h17M8 14h2M12 14h2" fill="none"/></svg>캘린더</a>
       <a href="#plan" data-views="plan postnatal calc theory"><svg viewBox="0 0 24 24"><path d="M13 3L5 13h6l-1 8 8-10h-6z"/></svg>사업기획<span class="pro">제한</span></a>
       <a href="#archive" data-views="archive hypothesis"><svg viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9v2a3 3 0 0 1-5.3 1.9A3 3 0 0 1 12 14a3 3 0 0 1-2.7-1.1A3 3 0 0 1 4 11z"/><path d="M5.5 13.5V20h13v-6.5"/></svg>조사·검증</a>
       <a href="#evidence" data-views="evidence rules"><svg viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><circle class="cut" cx="12" cy="10" r="2.6" fill="none"/><path class="cut" d="M7.5 17c1-2.2 2.6-3 4.5-3s3.5.8 4.5 3" fill="none"/></svg>근거·원칙</a>
@@ -375,7 +375,6 @@ ul.plain,ol.plain{margin:0;padding-left:22px;display:flex;flex-direction:column;
 
       <section class="two">
         <div class="panel"><div class="row-head" style="margin-bottom:12px"><h2>다음 단계</h2><span class="muted small" id="next-count"></span></div><div class="check" id="next-steps"></div></div>
-        <div class="panel" style="display:flex;flex-direction:column;gap:14px"><h2>이번 주 회의 요약</h2><div class="empty" id="home-meeting" style="padding:24px"><b>기록된 회의가 없습니다</b><span>회의 일정을 잡으면 빈 회의 카드가 먼저 생기고, 회의 직후 상단 요약이 채워집니다.</span></div><a href="#calendar" class="btn btn-ink" style="align-self:flex-start;padding:12px 22px;font-size:15px">캘린더 열기</a></div>
       </section>
     </div>
   </div>
@@ -454,7 +453,7 @@ ul.plain,ol.plain{margin:0;padding-left:22px;display:flex;flex-direction:column;
 
   <!-- CALENDAR -->
   <div class="view" id="v-calendar" hidden>
-    <div class="subtabs vhead"><h1 class="grp">캘린더·회의</h1></div>
+    <div class="subtabs vhead"><h1 class="grp">캘린더</h1></div>
     <div class="calwrap">
       <div style="min-width:0">
         <div class="pagebar" style="border-bottom:0"><h1 id="cal-title">11월</h1></div>
@@ -466,36 +465,6 @@ ul.plain,ol.plain{margin:0;padding-left:22px;display:flex;flex-direction:column;
       </aside>
     </div>
 
-    <div class="inner content" style="border-top:1px solid var(--line)">
-      <section>
-        <div class="row-head"><h2>회의 기록</h2></div>
-        <div id="meeting-list" style="display:flex;flex-direction:column;gap:20px"></div>
-      </section>
-      <section>
-        <div class="row-head"><h2>회의 카드 양식</h2><span class="tag tM">예시 양식 · 실제 기록 아님</span></div>
-        <div class="split" style="min-height:0;border:1px solid var(--line);border-radius:18px;overflow:hidden">
-          <div class="l" style="padding:36px">
-            <h3 style="font-size:24px">○월 ○일 00:00 · 정기 회의</h3>
-            <p class="muted">참석 역할: 사업 총괄 · 멘토 · 기록 담당 · 연결: 사이클 ○</p>
-            <div class="fld"><span>한 줄 요약</span><div class="box empty">회의 직후 작성</div></div>
-            <div class="fld"><span>결정사항 · 일정·숫자 변경</span><div class="box empty">—</div></div>
-            <div class="fld"><span>액션 아이템 (할 일 · 담당 역할 · 기한)</span><div class="box empty">—</div></div>
-            <div class="fld"><span>열린 질문</span><div class="box empty">—</div></div>
-            <div class="fld"><span>지난 액션 점검</span><div class="icons"><span class="ico" style="background:var(--gA-bg);color:var(--gA)">완료</span><span class="ico" style="background:var(--gB-bg);color:var(--gB)">진행</span><span class="ico" style="background:var(--warn-bg);color:var(--warn)">지연</span></div></div>
-            <span class="btn btn-soft" style="align-self:flex-start;font-size:15px;padding:12px 22px">전체 회의록 · 제한 문서 링크 <span class="pro">제한</span></span>
-          </div>
-          <div class="r" style="padding:36px;gap:20px">
-            <h2 style="font-size:26px">이름 대신 역할로 기록합니다</h2>
-            <div style="display:flex;flex-direction:column;gap:10px;width:min(100%,360px);text-align:left">
-              <div class="evc" style="padding:14px 16px"><span class="ico" style="background:var(--t-cream)">1</span><div><b style="font-size:16px">녹음 요약</b><span style="font-size:13px">Gemini 앱 · 활동 기록 끔 · 내부 회의만</span></div></div>
-              <div class="evc" style="padding:14px 16px"><span class="ico" style="background:var(--t-pink)">2</span><div><b style="font-size:16px">전체 회의록 정리</b><span style="font-size:13px">Claude · 사람이 대조한 메모로 구성</span></div></div>
-              <div class="evc" style="padding:14px 16px"><span class="ico" style="background:var(--t-green)">3</span><div><b style="font-size:16px">사이트 요약 반영</b><span style="font-size:13px">Claude · 데이터 부분만 수정</span></div></div>
-              <div class="evc" style="padding:14px 16px"><span class="ico" style="background:var(--t-blue)">4</span><div><b style="font-size:16px">검수 후 게시</b><span style="font-size:13px">새 Claude 대화 · 사람이 게시</span></div></div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
   </div>
 
   <!-- ARCHIVE (Shop layout) -->
@@ -694,8 +663,7 @@ ul.plain,ol.plain{margin:0;padding-left:22px;display:flex;flex-direction:column;
           <tbody>
             <tr><td>가설 카드 결과 (익명 통계)</td><td><span class="tag tA">사이트 · 검수 후</span></td></tr>
             <tr><td>조사 아카이브 포스트 (출처 포함)</td><td><span class="tag tA">사이트 · 검수 후</span></td></tr>
-            <tr><td>회의 요약</td><td><span class="tag tA">사이트 · 검수 후</span></td></tr>
-            <tr><td>전체 회의록</td><td><span class="tag tP">권한을 제한한 구글 독스</span></td></tr>
+            <tr><td>회의 요약, 전체 회의록</td><td><span class="tag tP">팀원 전용 사이트</span> 이 사이트에는 올리지 않음</td></tr>
             <tr><td>사업기획 전체 분석, 수익 숫자, 독점 전략</td><td><span class="tag tP">제한 문서</span> 사이트에는 검수한 결론 한 줄</td></tr>
             <tr><td>인터뷰 원본, 개인정보</td><td><span class="tag tW">어디에도 올리지 않음</span></td></tr>
           </tbody></table></div></div>
@@ -784,7 +752,7 @@ async function load(){
     const b=document.createElement('div');b.className='strip';b.style.background='var(--warn-bg)';
     b.textContent='데이터 파일(data/*.json)을 불러오지 못했습니다 ('+e.message+'). index.html을 파일로 바로 열면 브라우저가 막으니, 저장소 폴더에서 로컬 서버로 열어 주세요.';
     $('main').prepend(b);route();return}
-  renderHyp();renderChecks();renderCalendar();renderMeetings();renderPosts();renderEv();renderPlan();renderInputs();calc();route();
+  renderHyp();renderChecks();renderCalendar();renderPosts();renderEv();renderPlan();renderInputs();calc();route();
 }
 
 /* hypothesis */
@@ -815,7 +783,7 @@ function renderChecks(){const H=D.hypothesis;
 /* calendar */
 function renderCalendar(){const M=D.meetings;const now=new Date();const y=now.getFullYear(),m=now.getMonth();
   $('#cal-title').textContent=`${y}년 ${m+1}월`;
-  const items=[...M.events.filter(e=>e.date).map(e=>({...e})),...M.meetings.map(x=>({date:x.date,title:x.title||'회의',badge:'회',color:'cream'}))];
+  const items=[...M.events.filter(e=>e.date).map(e=>({...e}))];
   const byDay={};items.forEach(e=>{const d=parseDate(e.date);if(d&&d.getFullYear()===y&&d.getMonth()===m)(byDay[d.getDate()]??=[]).push(e)});
   const first=new Date(y,m,1).getDay(),last=new Date(y,m+1,0).getDate();
   let h=['SUN','MON','TUE','WED','THU','FRI','SAT'].map(d=>`<div class="dow">${d}</div>`).join('');
@@ -831,26 +799,7 @@ function renderCalendar(){const M=D.meetings;const now=new Date();const y=now.ge
   const card=e=>`<div class="evc"><span class="ico" style="${icoStyle(e.color)}">${esc(e.badge||'·')}</span><div><b>${esc(e.title)}</b><span>${e.date?fmtDate(e.date):esc(e.note||'날짜 미정')}</span></div></div>`;
   let out=Object.entries(groups).map(([k,v])=>`<h3>${k}</h3>${v.map(card).join('')}`).join('');
   const undated=M.events.filter(e=>!e.date);if(undated.length)out+=`<h3>미정</h3>${undated.map(card).join('')}`;
-  if(!M.meetings.length)out+='<h3>주간 회의</h3><div class="none">등록된 회의가 없습니다</div>';
   $('#drawer-list').innerHTML=out;
-}
-
-/* meetings */
-function renderMeetings(){const M=D.meetings;const list=$('#meeting-list');
-  if(!M.meetings.length){list.innerHTML='<div class="empty"><b>기록된 회의가 없습니다</b><span>meetings.json의 meetings에 회의가 추가되면 여기에 상단 요약이 보입니다.</span></div>'}
-  else list.innerHTML=[...M.meetings].sort((a,b)=>a.date<b.date?1:-1).map(x=>`<div class="panel" style="display:flex;flex-direction:column;gap:12px">
-    <div class="row-head" style="margin:0"><h3 style="font-size:22px">${esc(fmtDate(x.date))} ${esc(x.time||'')} · ${esc(x.title||'회의')}</h3>${x.cycle?`<span class="tag tC">연결: 사이클 ${esc(x.cycle)}</span>`:''}</div>
-    <p class="muted">참석 역할: ${esc((x.roles||[]).join(' · '))}</p>
-    <p><b>한 줄 요약</b> ${esc(x.summary||'—')}</p>
-    ${x.decisions?.length?`<div><b>결정사항</b><ul class="plain">${x.decisions.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></div>`:''}
-    ${x.actions?.length?`<div class="tcard"><div class="tscroll"><table><thead><tr><th>할 일</th><th>담당 역할</th><th>기한</th><th>상태</th></tr></thead><tbody>${x.actions.map(a=>`<tr><td>${esc(a.task)}</td><td>${esc(a.owner_role)}</td><td class="num">${esc(a.due||'—')}</td><td><span class="tag ${a.status==='완료'?'tA':a.status==='지연'?'tW':'tB'}">${esc(a.status||'진행')}</span></td></tr>`).join('')}</tbody></table></div></div>`:''}
-    ${x.changes?.length?`<div><b>일정·숫자 변경</b><ul class="plain">${x.changes.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></div>`:''}
-    ${x.open_questions?.length?`<div><b>열린 질문</b><ul class="plain">${x.open_questions.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></div>`:''}
-    ${isHttp(x.full_minutes_url)?`<a class="btn btn-soft" style="align-self:flex-start;font-size:15px;padding:10px 20px" href="${esc(x.full_minutes_url)}" target="_blank" rel="noopener">전체 회의록 <span class="pro">제한</span></a>`:''}
-  </div>`).join('');
-  const latest=[...M.meetings].sort((a,b)=>a.date<b.date?1:-1)[0];
-  const sum=M.weekly_summary||(latest&&latest.summary);
-  if(sum)$('#home-meeting').outerHTML=`<p style="font-size:16px">${esc(sum)}</p>${latest?`<p class="muted small">최근 회의: ${esc(fmtDate(latest.date))}</p>`:''}`;
 }
 
 /* posts */
